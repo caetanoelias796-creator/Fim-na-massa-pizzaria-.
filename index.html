@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Fina Massa Pizzaria | Cardápio Digital &amp; Delivery</title>
+    <meta name="description" content="Peça as melhores pizzas artesanais, calzones e bebidas bem geladas. Ingredientes selecionados e entrega rápida. Faça seu pedido online!">
+    <meta name="keywords" content="pizzaria, delivery pizza, pizza artesanal, calzone, Fina Massa Pizzaria">
+    <meta name="author" content="Fina Massa Pizzaria">
+    
+    <!-- Open Graph (Facebook / WhatsApp) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Fina Massa Pizzaria - Cardápio Digital &amp; Delivery">
+    <meta property="og:description" content="Pizzas artesanais, calzones e bebidas! Faça seu pedido online de forma simples e rápida.">
+    <meta property="og:image" content="https://pizzariafinamassa.com.br/assets/hero_banner.jpg">
+    <meta property="og:image:secure_url" content="https://pizzariafinamassa.com.br/assets/hero_banner.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://pizzariafinamassa.com.br/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://pizzariafinamassa.com.br/assets/hero_banner.jpg">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Icons (Google Material Symbols) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    
+    <!-- Design System & Branding Tokens -->
+    <link rel="stylesheet" href="branding-theme.css?v=1">
+    <!-- CSS File -->
+    <link rel="stylesheet" href="index.css?v=9">
+    
+    <!-- Critical CSS: Tela de Abertura Fullscreen & Anti-Cache Protection -->
+    <style id="welcomeScreenCriticalCss">
+        .welcome-screen {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            height: 100dvh !important;
+            z-index: 9999999 !important;
+            background-color: #0B0C0E !important;
+            overflow: hidden !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+            align-items: center !important;
+            transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.48s ease, transform 0.48s ease;
+        }
+
+        .welcome-screen.hidden {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+            transform: scale(1.02) !important;
+        }
+
+        .welcome-video {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            object-position: center !important;
+            z-index: 1 !important;
+            pointer-events: none !important;
+        }
+
+        .welcome-overlay {
+            position: absolute !important;
+            inset: 0 !important;
+            z-index: 2 !important;
+            background: linear-gradient(
+                180deg,
+                rgba(11, 12, 14, 0.70) 0%,
+                rgba(11, 12, 14, 0.38) 35%,
+                rgba(11, 12, 14, 0.65) 70%,
+                rgba(11, 12, 14, 0.95) 100%
+            ) !important;
+            pointer-events: none !important;
+        }
+
+        .welcome-content {
+            position: relative !important;
+            z-index: 3 !important;
+            width: 100% !important;
+            max-width: 460px !important;
+            height: 100% !important;
+            margin: 0 auto !important;
+            padding: clamp(24px, 5vh, 48px) 20px calc(clamp(20px, 4vh, 36px) + env(safe-area-inset-bottom, 0px)) !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            box-sizing: border-box !important;
+            text-align: center !important;
+        }
+
+        .welcome-brand {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            margin-top: clamp(8px, 2vh, 24px) !important;
+        }
+
+        .welcome-logo {
+            width: clamp(90px, 13vh, 120px) !important;
+            height: clamp(90px, 13vh, 120px) !important;
+            border-radius: 50% !important;
+            border: 3px solid #F5A623 !important;
+            box-shadow: 0 0 25px rgba(245, 166, 35, 0.5), 0 8px 24px rgba(0, 0, 0, 0.8) !important;
+            background-color: #0B0C0E !important;
+            object-fit: contain !important;
+            padding: 3px !important;
+            margin-bottom: 14px !important;
+            animation: welcomeLogoPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes welcomeLogoPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(245, 166, 35, 0.4)); }
+            50% { transform: scale(1.04); filter: drop-shadow(0 0 25px rgba(245, 166, 35, 0.7)); }
+        }
+
+        .welcome-title {
+            font-family: 'Outfit', sans-serif !important;
+            font-size: clamp(22px, 3.4vh, 30px) !important;
+            font-weight: 900 !important;
+            color: #F5A623 !important;
+            letter-spacing: 1px !important;
+            text-transform: uppercase !important;
+            margin: 0 0 8px 0 !important;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 20px rgba(245, 166, 35, 0.4) !important;
+        }
+
+        .welcome-slogan {
+            font-size: clamp(14px, 2vh, 16.5px) !important;
+            font-weight: 600 !important;
+            color: #FFFFFF !important;
+            margin: 0 !important;
+            letter-spacing: 0.3px !important;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9) !important;
+        }
+
+        .welcome-info-card {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 10px !important;
+            margin: auto 0 24px 0 !important;
+            background: rgba(18, 20, 25, 0.85) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            border: 1px solid rgba(245, 166, 35, 0.35) !important;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6) !important;
+            border-radius: 16px !important;
+            padding: 14px 22px !important;
+            width: 100% !important;
+            max-width: 380px !important;
+            box-sizing: border-box !important;
+        }
+
+        .welcome-info-text {
+            font-size: clamp(13px, 1.8vh, 15px) !important;
+            font-weight: 700 !important;
+            color: #F1F2F6 !important;
+            letter-spacing: 0.4px !important;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8) !important;
+            display: block !important;
+        }
+
+        .welcome-action {
+            width: 100% !important;
+            max-width: 380px !important;
+        }
+
+        .btn-welcome-enter {
+            width: 100% !important;
+            min-height: 56px !important;
+            padding: 16px 28px !important;
+            background: linear-gradient(135deg, #F5A623 0%, #D48812 100%) !important;
+            color: #0B0C0E !important;
+            border: none !important;
+            border-radius: 999px !important;
+            font-family: 'Outfit', sans-serif !important;
+            font-size: clamp(16px, 2.2vh, 18px) !important;
+            font-weight: 900 !important;
+            letter-spacing: 1px !important;
+            text-transform: uppercase !important;
+            cursor: pointer !important;
+            box-shadow: 0 6px 24px rgba(245, 166, 35, 0.5), 0 0 15px rgba(245, 166, 35, 0.3) !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+        }
+
+        .btn-welcome-enter:hover {
+            transform: translateY(-2px) scale(1.02) !important;
+            box-shadow: 0 10px 30px rgba(245, 166, 35, 0.65), 0 0 25px rgba(245, 166, 35, 0.5) !important;
+            filter: brightness(1.06) !important;
+        }
+
+        .btn-welcome-enter:active {
+            transform: translateY(1px) scale(0.99) !important;
+        }
+
+        /* Ocultar elementos flutuantes enquanto a tela de abertura estiver ativa */
+        body:has(#welcomeScreen:not(.hidden)) .floating-cart-btn,
+        body:has(#welcomeScreen:not(.hidden)) .mobile-bottom-nav,
+        body:has(#welcomeScreen:not(.hidden)) .cart-drawer-overlay,
+        body:has(#welcomeScreen:not(.hidden)) #cartDrawer {
+            display: none !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            visibility: hidden !important;
+        }
+    </style>
+    
+    <!-- PWA & Mobile Optimization -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0B0C0E">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+</head>
+<body>
+
+    <!-- ==========================================================================
+         TELA DE ABERTURA FULLSCREEN (Entrada Oficial Fina Massa Pizzaria)
+         ========================================================================== -->
+    <div id="welcomeScreen" class="welcome-screen">
+        <video class="welcome-video" id="welcomeVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero_banner.jpg" aria-hidden="true" tabindex="-1">
+            <source src="assets/abertura_fina_massa.mp4" type="video/mp4">
+        </video>
+        <div class="welcome-overlay"></div>
+        <div class="welcome-content">
+            <div class="welcome-brand">
+                <img src="assets/logo.png" alt="Fina Massa Pizzaria Logo" class="welcome-logo" onerror="this.src='assets/icon-192.png'">
+                <h1 class="welcome-title">🍕 FINA MASSA PIZZARIA</h1>
+                <p class="welcome-slogan">Massa fina, sabor que conquista! 😋</p>
+            </div>
+
+            <div class="welcome-info-card">
+                <div class="welcome-info-item">
+                    <span class="welcome-info-text">📍 Nova Petrópolis – RS</span>
+                </div>
+                <div class="welcome-info-item">
+                    <span class="welcome-info-text">📲 Chama no zap: (54) 99920-1102</span>
+                </div>
+            </div>
+
+            <div class="welcome-action">
+                <button type="button" class="btn-welcome-enter" id="btnWelcomeEnter" onclick="enterCardapio()">
+                    <span class="welcome-btn-text">🔥 PEÇA JÁ A SUA!</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Hero Section -->
+    <header class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="header-top">
+                <div class="status-badge open" id="statusBadge">
+                    <span class="dot animate-pulse"></span>
+                    Aberto agora para pedidos
+                </div>
+                <button type="button" class="btn-customer-account" id="customerAccountBtn" onclick="openCustomerAuthOrAccount()" title="Identificação / Minha Conta">
+                    <span class="material-symbols-rounded">person</span>
+                    <span id="customerAccountBtnLabel">Entrar</span>
+                </button>
+            </div>
+            
+            <div class="brand-wrapper pizzeria-brand-wrapper">
+                <img src="assets/logo.png" alt="Fina Massa Pizzaria Logo" class="brand-logo pizzeria-logo" onerror="this.style.display='none'">
+                <h1 class="brand-title pizzeria-title" id="headerCompanyName">Fina Massa Pizzaria</h1>
+            </div>
+            <p class="brand-subtitle pizzeria-subtitle" id="headerCompanySlogan">Mais que Pizza, é Tradição!</p>
+            
+            <div class="hero-slogan">
+                <span class="tag">🍕 Pizzas Artesanais</span>
+                <span class="tag bg-green">🌿 Ingredientes Selecionados</span>
+                <span class="tag">⭐ Tradição &amp; Qualidade</span>
+                <button id="promoBtn" class="promo-tag-btn blinking-btn" onclick="openPromoModal(true)" style="display: none;">
+                    <span class="material-symbols-rounded" style="font-size: 16px; margin-right: 4px; vertical-align: middle;">local_offer</span>
+                    Promoção do dia 🔥
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Navigation & Filter Bar -->
+    <div class="sticky-nav-container">
+        <div class="container sticky-nav-wrapper">
+            <nav class="categories-nav" id="categoriesNav">
+                <a href="#pizzas-tradicionais-section" class="nav-link active" onclick="setActiveCategoryTab(event, 'pizzas-tradicionais-section')">🍕 Pizzas Tradicionais</a>
+                <a href="#pizzas-especiais-section" class="nav-link" onclick="setActiveCategoryTab(event, 'pizzas-especiais-section')">⭐ Pizzas Especiais</a>
+                <a href="#calzones-section" class="nav-link" onclick="setActiveCategoryTab(event, 'calzones-section')">🥟 Calzones</a>
+                <a href="#bebidas-section" class="nav-link" onclick="setActiveCategoryTab(event, 'bebidas-section')">🥤 Bebidas</a>
+            </nav>
+            
+            <div class="search-box">
+                <span class="material-symbols-rounded search-icon">search</span>
+                <input type="text" id="searchInput" placeholder="Buscar no cardápio..." oninput="onSearchInput()">
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <main class="main-container container">
+        
+        <!-- Menu Sections -->
+        <div class="menu-layout">
+            <div class="menu-items-section">
+                <!-- Seção: Pizzas Tradicionais -->
+                <section id="pizzas-tradicionais-section" class="menu-category-section">
+                    <div class="category-header-row" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+                        <h2 class="category-title" style="margin-bottom: 0;">🍕 Pizzas Tradicionais</h2>
+                        <span style="font-size: 11px; background: rgba(230, 81, 0, 0.1); color: var(--primary, #e65100); border: 1px solid rgba(230, 81, 0, 0.3); padding: 3px 8px; border-radius: 4px; font-weight: 700;">TRADICIONAIS</span>
+                    </div>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 0 0 16px 0;">Massa fina e crocante com 32 sabores clássicos (salgados e doces) à sua escolha. Opções de 1, 2 ou 3 sabores e bordas artesanais.</p>
+                    <div class="category-flavors-showcase" id="pizzasTradicionaisFlavorsShowcase"></div>
+                    <div class="items-grid" id="pizzasTradicionaisGrid">
+                        <!-- Preenchido dinamicamente via JS -->
+                    </div>
+                </section>
+
+                <!-- Seção: Pizzas Especiais -->
+                <section id="pizzas-especiais-section" class="menu-category-section">
+                    <div class="category-header-row" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+                        <h2 class="category-title" style="margin-bottom: 0;">⭐ Pizzas Especiais</h2>
+                        <span style="font-size: 11px; background: rgba(245, 166, 35, 0.15); color: #b87a00; border: 1px solid rgba(245, 166, 35, 0.4); padding: 3px 8px; border-radius: 4px; font-weight: 700;">ESPECIAIS &amp; NOBRES</span>
+                    </div>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 0 0 16px 0;">Sabores especiais e premium (incluindo camarão, salmão e Nutella). Considera-se o sabor mais caro como valor final da pizza!</p>
+                    <div class="category-flavors-showcase" id="pizzasEspeciaisFlavorsShowcase"></div>
+                    <div class="items-grid" id="pizzasEspeciaisGrid">
+                        <!-- Preenchido dinamicamente via JS -->
+                    </div>
+                </section>
+
+                <!-- Seção: Calzones -->
+                <section id="calzones-section" class="menu-category-section">
+                    <h2 class="category-title">🥟 Calzones Artesanais</h2>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 0 0 16px 0;">Massa fechada recheada e assada com crosta dourada crocante.</p>
+                    <div class="items-grid" id="calzonesGrid">
+                        <!-- Preenchido dinamicamente via JS -->
+                    </div>
+                </section>
+
+                <!-- Seção: Bebidas -->
+                <section id="bebidas-section" class="menu-category-section">
+                    <h2 class="category-title">🥤 Bebidas Geladas</h2>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 0 0 16px 0;">Refrigerantes, cervejas, sucos, vinhos e águas para acompanhar seu pedido.</p>
+                    <div class="items-grid" id="bebidasGrid">
+                        <!-- Preenchido dinamicamente via JS -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Information -->
+    <footer class="footer-section">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h2 id="footerCompanyName">Fina Massa Pizzaria</h2>
+                <p id="footerCompanySlogan">Pizzas Artesanais | Delivery &amp; Salão</p>
+            </div>
+            <div class="footer-info">
+                <p id="footerAddress"><span class="material-symbols-rounded">location_on</span> R Cel. Alfredo Steglich 415, Nova Petrópolis - RS</p>
+                <p id="footerCompanyPhone"><span class="material-symbols-rounded">phone</span> WhatsApp: (54) 99920-1102</p>
+                <p id="footerHours"><span class="material-symbols-rounded">schedule</span> Terça a Domingo das 18h às 23h30</p>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 Fina Massa Pizzaria - Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Cart Button (Mobile) -->
+    <button class="floating-cart-btn" id="floatingCartBtn" onclick="toggleCart(true)">
+        <span class="material-symbols-rounded">shopping_basket</span>
+        <span class="cart-badge animate-bounce" id="cartCountBadge">0</span>
+    </button>
+
+    <!-- Cart Sidebar / Drawer -->
+    <div class="cart-drawer-overlay" id="cartOverlay" onclick="toggleCart(false)"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <div class="cart-title-wrapper">
+                <span class="material-symbols-rounded">shopping_basket</span>
+                <h2>Seu Pedido</h2>
+            </div>
+            <button class="btn-close" onclick="toggleCart(false)">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+
+        <!-- Empty Cart State -->
+        <div class="cart-empty-state" id="cartEmptyState">
+            <span class="material-symbols-rounded empty-icon">shopping_bag</span>
+            <p>Seu carrinho está vazio.</p>
+            <p class="subtext">Adicione algumas delícias do nosso cardápio!</p>
+        </div>
+
+        <!-- Filled Cart Content -->
+        <div class="cart-content" id="cartContent">
+            <div class="cart-items" id="cartItemsList">
+                <!-- Dynamically filled by JS -->
+            </div>
+            
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">R$ 0,00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Taxa de Entrega</span>
+                    <span id="cartDeliveryFee">Selecione o bairro</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="cartTotal">R$ 0,00</span>
+                </div>
+                
+                <button class="btn btn-primary btn-block checkout-btn" onclick="openCheckoutModal()">
+                    <span>Finalizar Pedido</span>
+                    <span class="material-symbols-rounded">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Generic Product Customizer Modal (Mobile-First & Step Wizard) -->
+    <div class="modal-overlay" id="pizzaCustomizerModal">
+        <div class="modal-card pizza-modal-card">
+            <div class="modal-header-image">
+                <img id="pizzaModalHeaderImg" src="assets/pizza_hero.png" alt="Personalizar Item" onerror="this.src='assets/pizza_hero.png'">
+                <button class="btn-close-circle" onclick="closePizzaCustomizer()">
+                    <span class="material-symbols-rounded">close</span>
+                </button>
+                <div class="modal-header-badge" id="pizzaModalBadge">Fina Massa</div>
+            </div>
+
+            <!-- Barra de Indicador de Etapas (Novo Fluxo de Pizzas) -->
+            <div class="pizza-steps-bar" id="pizzaStepsBar" style="display: none;">
+                <button type="button" class="pizza-step-indicator active" id="pizzaStepIndicator-1" onclick="goToPizzaConfigStep(1)">
+                    <span class="step-dot" id="stepDot-1">●</span>
+                    <span class="step-label">Sabores</span>
+                </button>
+                <div class="pizza-step-connector" id="pizzaStepConn-1"></div>
+                <button type="button" class="pizza-step-indicator" id="pizzaStepIndicator-2" onclick="goToPizzaConfigStep(2)">
+                    <span class="step-dot" id="stepDot-2">○</span>
+                    <span class="step-label">Borda</span>
+                </button>
+                <div class="pizza-step-connector" id="pizzaStepConn-2"></div>
+                <button type="button" class="pizza-step-indicator" id="pizzaStepIndicator-3" onclick="goToPizzaConfigStep(3)">
+                    <span class="step-dot" id="stepDot-3">○</span>
+                    <span class="step-label">Bebida</span>
+                </button>
+                <div class="pizza-step-connector" id="pizzaStepConn-3"></div>
+                <button type="button" class="pizza-step-indicator" id="pizzaStepIndicator-4" onclick="goToPizzaConfigStep(4)">
+                    <span class="step-dot" id="stepDot-4">○</span>
+                    <span class="step-label">Revisão</span>
+                </button>
+            </div>
+            
+            <div class="modal-body" id="pizzaModalBody">
+                <div class="pizza-modal-heading" id="pizzaModalHeading">
+                    <h2 id="pizzaModalTitle">Personalizar Item</h2>
+                    <div id="pizzaModalPriceTag" style="font-size: 18px; font-weight: 800; color: var(--primary, #F5A623); margin-bottom: 6px;">R$ 0,00</div>
+                    <p class="customizer-desc" id="pizzaModalDesc" style="margin-bottom: 16px;">Selecione suas preferências e monte seu item.</p>
+                </div>
+
+                <!-- Container do Fluxo por Etapas de Pizza -->
+                <div id="pizzaStepWizardContainer" style="display: none;">
+                    <!-- ETAPA 1: SABORES -->
+                    <div class="pizza-step-pane" id="pizzaStepPane-1">
+                        <div class="step-pane-header">
+                            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span style="font-size: 20px;">🍕</span>
+                                    <h3 style="margin: 0; font-size: 16px; font-weight: 800; color: var(--text-main);">ESCOLHA OS SABORES</h3>
+                                </div>
+                                <span class="step-limit-badge" id="pizzaFlavorCounterBadge">1 de 2 sabores</span>
+                            </div>
+                            <p class="step-subheading" id="pizzaFlavorInstruction">Escolha os sabores da sua pizza.</p>
+                            <!-- Seletor de slots quando houver mais de 1 sabor -->
+                            <div class="pizza-flavor-slots" id="pizzaFlavorSlotsContainer" style="display: none;"></div>
+                            <!-- Campo de busca de sabores -->
+                            <div class="step-search-box" style="margin-top: 10px; margin-bottom: 12px;">
+                                <input type="text" class="custom-opt-flavor-search" id="pizzaFlavorsSearchInput" placeholder="🔍 Filtrar sabores (ex: calabresa, frango, portuguesa...)" oninput="filterPizzaStepFlavors(this.value)">
+                            </div>
+                        </div>
+                        <div class="pizza-step-flavors-list" id="pizzaStepFlavorsList"></div>
+                    </div>
+
+                    <!-- ETAPA 2: BORDA -->
+                    <div class="pizza-step-pane" id="pizzaStepPane-2" style="display: none;">
+                        <div class="step-pane-header" style="margin-bottom: 14px;">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                                <span style="font-size: 20px;">🧀</span>
+                                <h3 style="margin: 0; font-size: 16px; font-weight: 800; color: var(--text-main);">ESCOLHA SUA BORDA</h3>
+                            </div>
+                            <p class="step-subheading">Selecione o tipo de borda para a sua pizza.</p>
+                        </div>
+                        <div class="pizza-step-borders-list" id="pizzaStepBordaList"></div>
+                    </div>
+
+                    <!-- ETAPA 3: BEBIDAS -->
+                    <div class="pizza-step-pane" id="pizzaStepPane-3" style="display: none;">
+                        <div class="step-pane-header" style="margin-bottom: 14px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 4px;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span style="font-size: 20px;">🥤</span>
+                                    <h3 style="margin: 0; font-size: 16px; font-weight: 800; color: var(--text-main);">QUE TAL UMA BEBIDA?</h3>
+                                </div>
+                                <button type="button" class="btn-skip-step" onclick="skipPizzaDrinks()">Pular esta etapa →</button>
+                            </div>
+                            <p class="step-subheading">Bebidas geladas para acompanhar seu pedido (opcional).</p>
+                        </div>
+                        <div class="pizza-step-drinks-list" id="pizzaStepDrinksList"></div>
+                    </div>
+
+                    <!-- ETAPA 4: REVISÃO -->
+                    <div class="pizza-step-pane" id="pizzaStepPane-4" style="display: none;">
+                        <div class="step-pane-header" style="margin-bottom: 14px;">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                                <span style="font-size: 20px;">📋</span>
+                                <h3 style="margin: 0; font-size: 16px; font-weight: 800; color: var(--text-main);">REVISE SEU PEDIDO</h3>
+                            </div>
+                            <p class="step-subheading">Confira todas as opções antes de confirmar.</p>
+                        </div>
+                        <div class="pizza-review-card" id="pizzaStepReviewCard"></div>
+                    </div>
+                </div>
+                
+                <form id="pizzaCustomizerForm" onsubmit="event.preventDefault()">
+                    <!-- Container dinâmico para os optionGroups do produto -->
+                    <div id="genericOptionGroupsContainer"></div>
+
+                    <!-- Seção de Comentário / Observações com contador 0/140 -->
+                    <div class="customizer-section" id="pizzaCommentSection" style="margin-top: 16px; border-top: 1px solid var(--border-color); padding-top: 16px;">
+                        <div class="section-title" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <span class="material-symbols-rounded" style="color: var(--accent-gold, #f5a623); font-size: 20px;">edit_note</span>
+                                <h3 style="margin: 0; font-size: 15px; font-weight: 700;">Algum comentário?</h3>
+                            </div>
+                            <span class="comment-char-counter" id="commentCharCounter" style="font-size: 12px; color: var(--text-muted); font-weight: 600;">0 / 140</span>
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <textarea id="pizzaCustomNotes" maxlength="140" placeholder="Ex: Sem cebola, massa bem crocante, pouco molho..." rows="2" oninput="onCommentTextInput(this)" style="width: 100%; border-radius: 8px; padding: 10px; border: 1px solid var(--border-color); font-family: inherit; font-size: 13px; resize: none; box-sizing: border-box;"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Rodapé Genérico (Retrocompatibilidade) -->
+            <div class="modal-footer" id="genericModalFooter">
+                <div class="customizer-quantity">
+                    <button type="button" class="btn-qty" onclick="adjustPizzaQty(-1)">
+                        <span class="material-symbols-rounded">remove</span>
+                    </button>
+                    <span id="pizzaCustomQty" class="qty-number">1</span>
+                    <button type="button" class="btn-qty" onclick="adjustPizzaQty(1)">
+                        <span class="material-symbols-rounded">add</span>
+                    </button>
+                </div>
+                <button type="button" class="btn btn-primary btn-add-order" id="addPizzaToOrderBtn" onclick="addConfiguredItemToCart()">
+                    <span class="material-symbols-rounded">add_shopping_cart</span>
+                    <span id="pizzaAddButtonLabel">Adicionar ao Pedido — R$ 0,00</span>
+                </button>
+            </div>
+
+            <!-- Rodapé Fixo de Navegação por Etapas (Mobile-First) -->
+            <div class="pizza-step-footer" id="pizzaStepFooter" style="display: none;">
+                <button type="button" class="btn btn-step-back" id="btnPizzaStepBack" onclick="onPizzaStepBack()">
+                    <span class="material-symbols-rounded">arrow_back</span>
+                    <span id="pizzaStepBackLabel">Voltar</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-step-next" id="btnPizzaStepNext" onclick="onPizzaStepNext()">
+                    <span id="pizzaStepNextLabel">Próximo</span>
+                    <span class="material-symbols-rounded">arrow_forward</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-step-add" id="btnPizzaStepAdd" onclick="confirmPizzaStepOrder()" style="display: none;">
+                    <span class="material-symbols-rounded">add_shopping_cart</span>
+                    <span id="pizzaStepAddLabel">Adicionar ao Pedido — R$ 0,00</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Customizer / Adicionais Modal (Retrocompatibilidade) -->
+    <div class="modal-overlay" id="customizerModal">
+        <div class="modal-card">
+            <div class="modal-header-image">
+                <img id="customizerHeaderImg" src="assets/pizza_hero.png" alt="Personalizar Item" onerror="this.src='assets/pizza_hero.png'">
+                <button class="btn-close-circle" onclick="closeProductCustomizer()">
+                    <span class="material-symbols-rounded">close</span>
+                </button>
+                <div class="modal-header-badge">Personalizar</div>
+            </div>
+            
+            <div class="modal-body">
+                <h2 id="customizerTitle">Personalizar Item</h2>
+                <p class="customizer-desc" id="customizerDesc">Escolha os adicionais e observações para o seu item.</p>
+                
+                <form id="productCustomizerForm" onsubmit="event.preventDefault()">
+                    <div class="customizer-section" id="adicionaisSection">
+                        <div class="section-title">
+                            <span class="number">1</span>
+                            <h3>Adicionais e Opcionais</h3>
+                            <span class="badge">Opcional</span>
+                        </div>
+                        <div class="adicionais-list" id="customizerAdicionaisList"></div>
+                    </div>
+
+                    <div class="customizer-section">
+                        <div class="section-title">
+                            <span class="number">2</span>
+                            <h3>Observações do Item</h3>
+                            <span class="badge">Opcional</span>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="itemCustomNotes" maxlength="140" placeholder="Ex: Sem cebola, bem assado, sem molho..." rows="2"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="modal-footer">
+                <div class="customizer-quantity">
+                    <button type="button" class="btn-qty" onclick="adjustCustomizerQty(-1)">
+                        <span class="material-symbols-rounded">remove</span>
+                    </button>
+                    <span id="customizerQty" class="qty-number">1</span>
+                    <button type="button" class="btn-qty" onclick="adjustCustomizerQty(1)">
+                        <span class="material-symbols-rounded">add</span>
+                    </button>
+                </div>
+                <button type="button" class="btn btn-primary btn-add-order" id="btnAddToOrder" onclick="addCustomizedProductToCart()">
+                    <span class="material-symbols-rounded">add_shopping_cart</span>
+                    <span id="customizerAddBtnLabel">Adicionar ao Pedido — R$ 0,00</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-card checkout-card">
+            <div class="checkout-header">
+                <h2>Finalizar Pedido</h2>
+                <button class="btn-close-circle" onclick="closeCheckoutModal()">
+                    <span class="material-symbols-rounded">close</span>
+                </button>
+            </div>
+            
+            <div class="checkout-body">
+                <form id="checkoutForm" novalidate onsubmit="event.preventDefault(); submitOrder();">
+                    <!-- Delivery / Pickup Toggle -->
+                    <div class="checkout-type-selector">
+                        <button type="button" id="deliveryTab" class="type-tab active" onclick="setCheckoutType('delivery')">
+                            <span class="material-symbols-rounded">moped</span>
+                            <span>Entrega (Delivery)</span>
+                        </button>
+                        <button type="button" id="pickupTab" class="type-tab" onclick="setCheckoutType('pickup')">
+                            <span class="material-symbols-rounded">store</span>
+                            <span>Retirada no Balcão</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Customer Data -->
+                    <div class="checkout-section">
+                        <h3>Seus Dados</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="clientName">Seu Nome *</label>
+                                <input type="text" id="clientName" placeholder="Como podemos te chamar?" autocomplete="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="clientPhone">WhatsApp com DDD *</label>
+                                <input type="tel" id="clientPhone" placeholder="(00) 00000-0000" autocomplete="tel" required oninput="maskAuthPhoneInput(this)">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Address Data (Delivery only) -->
+                    <div class="checkout-section" id="addressSection">
+                        <h3>Endereço de Entrega</h3>
+                        
+                        <div class="location-btn-wrapper" style="margin-bottom: 12px;">
+                            <button type="button" id="btnGetLocation" class="btn-get-location" onclick="captureCustomerLocation()">
+                                <span class="material-symbols-rounded" style="font-size: 18px;">my_location</span>
+                                <span>📍 USAR MINHA LOCALIZAÇÃO ATUAL</span>
+                            </button>
+                            <div id="locationStatus" class="location-status" style="display: none;"></div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group flex-2">
+                                <label for="addressStreet">Rua / Logradouro *</label>
+                                <input type="text" id="addressStreet" placeholder="Ex: Av. Principal" oninput="this.style.borderColor=''">
+                            </div>
+                            <div class="form-group flex-1">
+                                <label for="addressNumber">Número *</label>
+                                <input type="text" id="addressNumber" placeholder="Ex: 123" oninput="this.style.borderColor=''">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label for="addressBairro">Bairro (Tele-entrega) *</label>
+                                <select id="addressBairro" onchange="onNeighborhoodChange()" required style="border: 1.5px solid var(--border-color); transition: border-color 0.2s, box-shadow 0.2s;">
+                                    <option value="" disabled selected>Selecione seu bairro *</option>
+                                </select>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label for="addressRef">Ponto de Referência</label>
+                                <input type="text" id="addressRef" placeholder="Ex: Ao lado do mercado...">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Methods -->
+                    <div class="checkout-section">
+                        <h3>Forma de Pagamento</h3>
+                        <div class="payment-options">
+                            <label class="payment-card">
+                                <input type="radio" name="payment-method" value="pix" checked onchange="togglePaymentFields()">
+                                <div class="payment-content">
+                                    <span class="material-symbols-rounded">qr_code_2</span>
+                                    <span>Pix (Instantâneo)</span>
+                                </div>
+                            </label>
+                            
+                            <label class="payment-card">
+                                <input type="radio" name="payment-method" value="card" onchange="togglePaymentFields()">
+                                <div class="payment-content">
+                                    <span class="material-symbols-rounded">credit_card</span>
+                                    <span>Cartão (Maquininha)</span>
+                                </div>
+                            </label>
+                            
+                            <label class="payment-card">
+                                <input type="radio" name="payment-method" value="cash" onchange="togglePaymentFields()">
+                                <div class="payment-content">
+                                    <span class="material-symbols-rounded">payments</span>
+                                    <span>Dinheiro</span>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <!-- Change for cash -->
+                        <div class="form-group display-none" id="cashChangeGroup" style="margin-top: 10px;">
+                            <label for="cashChange">Precisa de troco para quanto?</label>
+                            <input type="text" id="cashChange" placeholder="Ex: R$ 50,00 ou Não preciso">
+                        </div>
+
+                        <div class="pix-info display-none" id="pixInstructions" style="margin-top: 10px; background: rgba(0, 189, 174, 0.08); border: 1px solid rgba(0, 189, 174, 0.3); border-radius: 8px; padding: 12px;">
+                            <div style="font-size: 13px; color: var(--text-main); font-weight: 600; margin-bottom: 4px;">
+                                🔑 Chave Pix (Celular): <strong id="checkoutPixKeyDisplay" style="color: #00bdae; font-size: 15px; font-weight: 800; user-select: all;">Consulte no WhatsApp</strong>
+                            </div>
+                            <p style="margin: 0; font-size: 12px; color: var(--text-muted);">Faça o pagamento via Pix e envie o comprovante no WhatsApp ao finalizar o pedido.</p>
+                        </div>
+
+                        <!-- Consentimento de Promoções por WhatsApp no Checkout -->
+                        <div class="form-group" style="margin-top: 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 10px 12px;">
+                            <label class="auth-marketing-label" style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; user-select: none;">
+                                <input type="checkbox" id="checkoutMarketingCheckbox" checked style="margin-top: 3px; accent-color: #25d366; width: 18px; height: 18px; cursor: pointer;">
+                                <span style="font-size: 12.5px; color: rgba(255, 255, 255, 0.85); line-height: 1.4;">
+                                    Quero receber novidades e promoções da <strong>Fina Massa</strong> pelo WhatsApp. 🍕📲
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit -->
+                    <div class="checkout-footer">
+                        <!-- Assinatura do Desenvolvedor (JC Informática) -->
+                        <div id="developerCreditCheckout" class="developer-credit-wrapper">
+                            <div class="developer-credit" data-component="DeveloperCredit">
+                                <span class="developer-credit-text">Desenvolvido por</span>
+                                <a href="https://www.jcinformatica.net.br" target="_blank" rel="noopener noreferrer" class="developer-credit-link" title="JC Informática">
+                                    <span>JC Informática</span>
+                                    <span class="developer-credit-arrow" aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="checkout-total">
+                            <span>Total a Pagar:</span>
+                            <h4 id="checkoutTotalValue">R$ 0,00</h4>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-submit-order" onclick="submitOrder()">
+                            <span>Enviar Pedido para o WhatsApp</span>
+                            <span class="material-symbols-rounded">send</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Promo Popup Modal -->
+    <div class="modal-overlay" id="promoModal">
+        <div class="modal-card promo-card">
+            <div class="promo-header">
+                <span class="material-symbols-rounded promo-icon">local_fire_department</span>
+                <h3>Promoção do Dia!</h3>
+                <button class="btn-close-circle" onclick="closePromoModal()">
+                    <span class="material-symbols-rounded">close</span>
+                </button>
+            </div>
+            <div class="promo-modal-body">
+                <p>Confira nossos combos e ofertas especiais nas redes sociais!</p>
+            </div>
+            <div class="promo-modal-footer">
+                <button class="btn btn-primary" onclick="closePromoModal()" style="width: 100%; justify-content: center;">Ver Cardápio</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Fixed Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav">
+        <a href="#" class="bottom-nav-item active" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+            <span class="material-symbols-rounded">home</span>
+            <span>Início</span>
+        </a>
+        <a href="#pizzas-tradicionais-section" class="bottom-nav-item" onclick="setActiveCategoryTab(event, 'pizzas-tradicionais-section'); return false;">
+            <span class="material-symbols-rounded">local_pizza</span>
+            <span>Cardápio</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="toggleCart(true); return false;">
+            <div class="bottom-nav-icon-wrapper">
+                <span class="material-symbols-rounded">shopping_bag</span>
+                <span class="bottom-nav-badge cart-badge-count">0</span>
+            </div>
+            <span>Carrinho</span>
+        </a>
+        <a href="#" class="bottom-nav-item" id="bottomNavAccountItem" onclick="openCustomerAuthOrAccount(); return false;">
+            <span class="material-symbols-rounded">person</span>
+            <span id="bottomNavAccountLabel">Entrar</span>
+        </a>
+    </nav>
+
+    <!-- Modal de Identificação e Login por WhatsApp -->
+    <div class="modal-overlay" id="customerAuthModal">
+        <div class="modal-card auth-card">
+            <button class="btn-close-circle" onclick="closeCustomerAuthModal()" title="Fechar">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+            <div class="auth-card-header">
+                <img src="assets/logo.png" alt="Fina Massa Pizzaria" class="auth-logo">
+                <h2 class="auth-brand-name">FINA MASSA PIZZARIA</h2>
+                <p class="auth-brand-tagline">Sua pizza favorita está a poucos cliques. 🍕</p>
+            </div>
+
+            <!-- Passo 1: Informar WhatsApp -->
+            <div class="auth-step active" id="authStepPhone">
+                <p class="auth-instruction">Digite seu WhatsApp para continuar:</p>
+                <div class="auth-input-wrapper">
+                    <span class="material-symbols-rounded auth-input-icon">chat</span>
+                    <input type="tel" id="authPhoneInput" class="auth-input" placeholder="(54) 99999-9999" maxlength="15" autocomplete="tel" inputmode="numeric" oninput="maskAuthPhoneInput(this)" onkeydown="if(event.key==='Enter') handleCustomerPhoneSubmit()">
+                </div>
+                <div id="authPhoneError" class="auth-error-msg display-none"></div>
+
+                <button type="button" class="btn btn-primary auth-action-btn" id="btnContinuePhone" onclick="handleCustomerPhoneSubmit()">
+                    <span>CONTINUAR</span>
+                    <span class="material-symbols-rounded">arrow_forward</span>
+                </button>
+
+                <div class="auth-secondary-action">
+                    <button type="button" class="btn-text-link" onclick="closeCustomerAuthModal()">
+                        Explorar o cardápio primeiro
+                    </button>
+                </div>
+            </div>
+
+            <!-- Passo 2: Novo Cliente - Apenas Nome -->
+            <div class="auth-step display-none" id="authStepNewCustomer">
+                <div class="auth-welcome-badge">PRAZER EM CONHECER VOCÊ! 👋</div>
+                <p class="auth-instruction">Como podemos te chamar?</p>
+                <div class="auth-input-wrapper">
+                    <span class="material-symbols-rounded auth-input-icon">person</span>
+                    <input type="text" id="authNameInput" class="auth-input" placeholder="Seu nome" maxlength="50" autocomplete="name" onkeydown="if(event.key==='Enter') handleCustomerRegisterSubmit()">
+                </div>
+                <div id="authNameError" class="auth-error-msg display-none"></div>
+
+                <div class="auth-marketing-wrapper" style="margin: 14px 0 18px 0; text-align: left; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 10px 12px;">
+                    <label class="auth-marketing-label" style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; user-select: none;">
+                        <input type="checkbox" id="authMarketingCheckbox" checked style="margin-top: 3px; accent-color: #25d366; width: 18px; height: 18px; cursor: pointer;">
+                        <span style="font-size: 12.5px; color: rgba(255, 255, 255, 0.85); line-height: 1.4;">
+                            Quero receber novidades e promoções exclusivas da <strong>Fina Massa</strong> pelo WhatsApp. 🍕📲
+                        </span>
+                    </label>
+                </div>
+
+                <button type="button" class="btn btn-primary auth-action-btn" id="btnStartOrdering" onclick="handleCustomerRegisterSubmit()">
+                    <span>COMEÇAR A PEDIR 🍕</span>
+                </button>
+
+                <div class="auth-secondary-action">
+                    <button type="button" class="btn-text-link" onclick="backToPhoneStep()">
+                        ← Voltar e alterar número
+                    </button>
+                </div>
+            </div>
+
+            <!-- Passo 3: Cliente Existente - Reconhecido -->
+            <div class="auth-step display-none" id="authStepExistingCustomer">
+                <div class="auth-welcome-back-header">
+                    <div class="auth-avatar-circle">
+                        <span class="material-symbols-rounded" style="font-size: 32px; color: #0B0C0E;">waving_hand</span>
+                    </div>
+                    <h3 class="auth-welcome-title">Olá, <span id="authExistingCustomerName">Cliente</span>! 👋</h3>
+                    <p class="auth-welcome-subtitle">Que bom ter você de volta.</p>
+                </div>
+
+                <div class="auth-options-grid">
+                    <button type="button" class="btn btn-primary auth-option-btn primary-option" onclick="selectAuthAction('order')">
+                        <span class="material-symbols-rounded">local_pizza</span>
+                        <span>🍕 FAZER PEDIDO</span>
+                    </button>
+                    <button type="button" class="btn auth-option-btn secondary-option" onclick="selectAuthAction('orders')">
+                        <span class="material-symbols-rounded">receipt_long</span>
+                        <span>📦 MEUS PEDIDOS</span>
+                    </button>
+                    <button type="button" class="btn auth-option-btn secondary-option" onclick="selectAuthAction('account')">
+                        <span class="material-symbols-rounded">account_circle</span>
+                        <span>👤 MINHA CONTA</span>
+                    </button>
+                </div>
+
+                <div class="auth-secondary-action" style="margin-top: 16px;">
+                    <button type="button" class="btn-text-link" onclick="handleCustomerLogout()">
+                        Não é você? Trocar de número
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Meus Pedidos -->
+    <div class="modal-overlay" id="customerOrdersModal">
+        <div class="modal-card customer-orders-card">
+            <div class="checkout-header">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="material-symbols-rounded" style="color: var(--primary); font-size: 24px;">receipt_long</span>
+                    <h2>Meus Pedidos</h2>
+                </div>
+                <button class="btn-close-circle" onclick="closeCustomerOrdersModal()">
+                    <span class="material-symbols-rounded">close</span>
+                </button>
+            </div>
+            
+            <div class="customer-orders-body">
+                <div id="customerOrdersLoading" class="orders-loading-state display-none">
+                    <div class="loading-spinner"></div>
+                    <span>Buscando seus pedidos...</span>
+                </div>
+
+                <div id="customerOrdersEmpty" class="orders-empty-state display-none">
+                    <span class="material-symbols-rounded" style="font-size: 48px; color: var(--text-muted); opacity: 0.6;">shopping_bag</span>
+                    <h3>Nenhum pedido encontrado</h3>
+                    <p>Você ainda não realizou pedidos com este WhatsApp. Monte sua pizza e aproveite!</p>
+                    <button type="button" class="btn btn-primary" onclick="closeCustomerOrdersModal()" style="margin-top: 14px;">
+                        Ver Cardápio 🍕
+                    </button>
+                </div>
+
+                <div id="customerOrdersList" class="orders-history-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Minha Conta -->
+    <div class="modal-overlay" id="customerAccountModal">
+        <div class="modal-card customer-account-card">
+            <div class="checkout-header">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="material-symbols-rounded" style="color: var(--primary); font-size: 24px;">account_circle</span>
+                    <h2>Minha Conta</h2>
+                </div>
+                <button class="btn-close-circle" onclick="closeCustomerAccountModal()">
+                    <span class="material-symbols-rounded">close</span>
+                </button>
+            </div>
+
+            <div class="customer-account-body">
+                <div class="account-avatar-wrapper">
+                    <div class="account-avatar-icon" id="accountAvatarLetter">C</div>
+                    <div class="account-avatar-info">
+                        <h3 id="accountDisplayName">Cliente</h3>
+                        <span class="account-phone-badge" id="accountDisplayPhone">(00) 00000-0000</span>
+                    </div>
+                </div>
+
+                <div class="account-section">
+                    <label for="accountNameInput" class="account-label">Editar Nome</label>
+                    <div class="account-input-group">
+                        <input type="text" id="accountNameInput" class="auth-input" placeholder="Seu nome" maxlength="50">
+                        <button type="button" class="btn btn-primary btn-save-name" onclick="saveCustomerAccountName()">
+                            <span>Salvar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="account-actions-list">
+                    <button type="button" class="account-menu-item" onclick="openCustomerOrdersModalFromAccount()">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="material-symbols-rounded" style="color: var(--primary);">receipt_long</span>
+                            <span>Consultar Meus Pedidos</span>
+                        </div>
+                        <span class="material-symbols-rounded" style="color: var(--text-muted);">chevron_right</span>
+                    </button>
+
+                    <button type="button" class="account-menu-item logout-item" onclick="handleCustomerLogout()">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="material-symbols-rounded" style="color: var(--status-red, #ff4757);">logout</span>
+                            <span>Sair / Trocar de Número</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Global Loading Overlay -->
+    <div id="globalLoading" class="global-loading-overlay display-none">
+        <div class="loading-spinner-wrapper">
+            <div class="loading-spinner"></div>
+            <span id="loadingText">Carregando...</span>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (Compat version) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <!-- Firebase Config -->
+    <script src="firebase-config.js?v=2.8.1"></script>
+    <script src="TenantContext.js?v=2.7.0"></script>
+
+    <!-- Marketing Tracking Module -->
+    <script src="TrackingService.js?v=2.7.0"></script>
+
+    <!-- Pizza Engine Core Logic -->
+    <script src="PizzaEngine.js?v=4"></script>
+
+    <!-- WhatsApp Customer Auth Module -->
+    <script src="CustomerAuth.js?v=2.7.0"></script>
+
+    <!-- Developer Credit / Branding Module -->
+    <script src="DeveloperCredit.js?v=1.0.0"></script>
+
+    <!-- Core App Logic -->
+    <script src="app.js?v=2.8.1"></script>
+
+    <!-- PWA Master Initializer -->
+    <script src="pwa/pwa-init.js?v=2.7.1"></script>
+</body>
+</html>

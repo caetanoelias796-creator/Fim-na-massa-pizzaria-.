@@ -1,0 +1,31 @@
+{
+  "companyName": "Fina Massa Pizzaria",
+  "slogan": "Pizzas Artesanais | Delivery & Salão",
+  "pixKey": "",
+  "whatsapp": "5554999201102",
+  "whatsappFormatted": "(54) 99920-1102",
+  "address": "R Cel. Alfredo Steglich 415, Nova Petrópolis - RS",
+  "operatingHours": "Terça a Domingo das 18h às 23h30",
+  "deliveryFees": {
+    "bavaria": { "id": "bavaria", "name": "Bavaria", "fee": 15, "active": true },
+    "centro": { "id": "centro", "name": "Centro", "fee": 10, "active": true },
+    "juriti": { "id": "juriti", "name": "Juriti", "fee": 10, "active": true },
+    "linha_brasil": { "id": "linha_brasil", "name": "Linha Brasil", "fee": 40, "active": true },
+    "linha_imperial": { "id": "linha_imperial", "name": "Linha Imperial", "fee": 25, "active": true },
+    "linha_olinda": { "id": "linha_olinda", "name": "Linha Olinda", "fee": 30, "active": true },
+    "logradouro": { "id": "logradouro", "name": "Logradouro", "fee": 10, "active": true },
+    "pia": { "id": "pia", "name": "Piá", "fee": 15, "active": true },
+    "pinhal_alto": { "id": "pinhal_alto", "name": "Pinhal Alto", "fee": 40, "active": true },
+    "pousada_da_neve": { "id": "pousada_da_neve", "name": "Pousada da Neve", "fee": 15, "active": true },
+    "vale_verde": { "id": "vale_verde", "name": "Vale Verde", "fee": 18, "active": true },
+    "vila_germania": { "id": "vila_germania", "name": "Vila Germânia", "fee": 18, "active": true },
+    "vila_olinda": { "id": "vila_olinda", "name": "Vila Olinda", "fee": 25, "active": true },
+    "vila_rica": { "id": "vila_rica", "name": "Vila Rica", "fee": 18, "active": true }
+  },
+  "tracking": {
+    "metaPixelId": "",
+    "gtmId": "",
+    "ga4MeasurementId": "",
+    "googleAdsConversionId": ""
+  }
+}

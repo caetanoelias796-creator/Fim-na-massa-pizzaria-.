@@ -1,0 +1,35 @@
+{
+  "rules": {
+    "menu": {
+      ".read": true,
+      ".write": true
+    },
+    "orders": {
+      ".read": true,
+      ".write": true,
+      ".indexOn": ["customerPhone", "clientPhone", "customerId"]
+    },
+    "tables": {
+      ".read": true,
+      ".write": true
+    },
+    "status": {
+      ".read": true,
+      ".write": true
+    },
+    "customers": {
+      ".read": true,
+      ".write": true,
+      ".indexOn": ["marketingWhatsApp", "phone", "normalizedPhone", "totalOrders", "createdAt"]
+    },
+    "campaigns": {
+      ".read": true,
+      ".write": true,
+      ".indexOn": ["createdAt", "status", "targetAudience"]
+    },
+    "settings": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}

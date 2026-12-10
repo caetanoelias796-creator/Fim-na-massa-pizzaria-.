@@ -1,0 +1,12 @@
+﻿node_modules/
+orders.json
+.system_generated/
+*.log
+scratch/
+*.zip
+edge_test_output.txt
+test_output.txt
+test_results.json
+test_rebranding.html
+run_headless_tests.ps1
+crop_logo.ps1
